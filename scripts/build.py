@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Backward-compatible entrypoint for the canonical GPT Byggaren 1.6.14 engine.
+"""Backward-compatible entrypoint for the canonical GPT Byggaren 1.7.1 engine.
 
-The old custom ZIP assembler has been removed. All six distributions are now
+The old custom ZIP assembler has been removed. All six runtime distributions are now
 created by scripts/build_distributions.py and checked by its validator.
 """
 import argparse

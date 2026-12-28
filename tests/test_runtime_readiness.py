@@ -19,7 +19,7 @@ class RuntimeReadinessTests(unittest.TestCase):
         self.assertEqual(result['status'], 'eligible_for_activation')
         self.assertIn('image_input', result['optional_unverified'])
     def test_all_reported(self):
-        self.assertEqual(len(all_runtime_readiness({})), 6)
+        self.assertEqual(len(all_runtime_readiness({})), 7)
     def test_historical_not_activated(self):
         self.assertEqual(evaluate_runtime('chatgpt_custom', {})['status'], 'historical_inactive')
     def test_unknown_raises(self):

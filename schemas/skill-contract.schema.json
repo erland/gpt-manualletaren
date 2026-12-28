@@ -71,6 +71,18 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requires_skills": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
           }
         },
         "additionalProperties": false
@@ -79,3 +91,4 @@
   },
   "additionalProperties": false
 }
+

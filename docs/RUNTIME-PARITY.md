@@ -1,4 +1,4 @@
-# Runtimekompatibilitet – granskning v0.4.0-dev
+# Runtimekompatibilitet – granskning v1.2.0
 
 ## Beslut
 **Ingen runtime är aktiverad eller liveverifierad.** Projektet kan beskriva sitt arbetsflöde portabelt, men funktionell aktivering kräver verifierade hostverktyg. Webbåtkomst och verklig läsning av en specifik manual är obligatoriska för full funktion. Bildanalys är önskvärd men inte obligatorisk.
@@ -9,6 +9,7 @@
 | OpenAI Plugin | Skills-first med instruktion/resurser | Plugin-skill ger inte automatiskt webb-/PDF-verktyg; testa på installerad host | Kandidat, ej testad |
 | Claude Projects | Projektinstruktioner + knowledge | Kontrollera att webbsökning och dokumentsläsning fungerar i projektet | Kandidat, ej testad |
 | Claude Skills | Skill + resurser | Kontrollera verktyg i aktuell körmiljö och skill-anrop | Kandidat, ej testad |
+| Claude Plugin | Plugin med två Skills | Kontrollera installerad skill-aktivering, webbåtkomst och PDF-läsning | Kandidat, ej testad |
 | OpenCode | Agent/skill + verktygsinställningar | websearch/webfetch, åtkomst till dokument/PDF samt behörigheter | Kandidat, ej testad |
 | ChatGPT Custom | Historisk, ej aktiv | Kräver separat beslut | Ej distributionsmål |
 

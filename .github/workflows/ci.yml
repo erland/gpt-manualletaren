@@ -6,6 +6,8 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,7 +21,12 @@ jobs:
           python3 scripts/validate_project.py
           python3 -m unittest discover -s tests -v
       - name: Validate canonical distributions
-        run: python3 scripts/validate_distributions.py --project-root .
+        run: |
+          rm -rf build dist
+          python3 scripts/build_distributions.py --project-root . --version 1.2.0-ci
+          python3 scripts/validate_distributions.py --project-root .
+          python3 scripts/validate_generated_delivery.py --project-root . --require-current-targets
+          (cd dist && sha256sum --check SHA256SUMS.txt)
       - name: Assert delivery artifacts
         run: |
           python3 - <<'PY'
@@ -28,9 +35,9 @@ jobs:
           p=Path('dist')
           manifest=json.loads((p/'DELIVERY-MANIFEST.json').read_text())
           archives=list(p.glob('*.zip'))
-          assert len(archives)==6, [x.name for x in archives]
+          assert len(archives)==7, [x.name for x in archives]
           for archive in archives:
               with zipfile.ZipFile(archive) as z:
                   assert z.testzip() is None, archive
-          print('Validated six canonical archives and delivery manifest')
+          print('Validated seven canonical archives and delivery manifest')
           PY
