@@ -7,6 +7,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,30 +27,29 @@ jobs:
           rm -rf build dist
           python3 scripts/build_distributions.py --project-root . --version "$VERSION"
           python3 scripts/validate_distributions.py --project-root .
+          python3 scripts/validate_generated_delivery.py --project-root . --require-current-targets
           python3 - <<'PY'
           from pathlib import Path
           import json, zipfile
           p=Path('dist')
           manifest=json.loads((p/'DELIVERY-MANIFEST.json').read_text())
           files=list(p.glob('*.zip'))
-          assert len(files)==6, [x.name for x in files]
+          assert len(files)==7, [x.name for x in files]
           for archive in files:
               with zipfile.ZipFile(archive) as z:
                   assert z.testzip() is None, archive
-          print('All six ZIP archives verified')
+          print('All seven ZIP archives verified')
           PY
       - name: Generate and verify release checksums
         shell: bash
         run: |
           set -euo pipefail
           cd dist
-          sha256sum -- *.zip DELIVERY-MANIFEST.json > SHA256SUMS
-          test "$(wc -l < SHA256SUMS)" -eq 7
-          sha256sum --check SHA256SUMS
+          sha256sum --check SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
           fail_on_unmatched_files: true
           files: |
             dist/*.zip
             dist/DELIVERY-MANIFEST.json
-            dist/SHA256SUMS
+            dist/SHA256SUMS.txt

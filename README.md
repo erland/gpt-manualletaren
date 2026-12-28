@@ -2,7 +2,7 @@
 
 En svenskspråkig GPT som hjälper användare att identifiera produkter och hitta rätt användarmanual med verifierbara källor, även utan exakt modellbeteckning.
 
-**Aktuell projektversion:** v0.7.0-dev. **Byggmotor:** GPT Byggaren v1.6.19 på PR #5. Canonical lint, tester och sex distributionsarkiv har verifierats i GitHub Actions; installerade hosttester och stabil release återstår.
+**Aktuell projektversion:** 1.2.0 (migreringskandidat). **Byggmotor:** GPT Byggaren v1.7.1. Lokala bygg- och valideringskontroller dokumenteras i migrationsrapporten; GitHub CI, installerade hosttester och stabil release återstår.
 
 ## Så fungerar det
 
@@ -31,15 +31,16 @@ python3 -m pip install PyYAML jsonschema
 python3 scripts/lint_gpt_project.py --project-root .
 python3 scripts/validate_project.py
 python3 -m unittest discover -s tests -v
-python3 scripts/build_distributions.py --project-root . --version 0.7.0-dev
+python3 scripts/build_distributions.py --project-root . --version 1.2.0
 python3 scripts/validate_distributions.py --project-root .
+python3 scripts/validate_generated_delivery.py --project-root . --require-current-targets
 ```
 
 GitHub Actions kör validering och tester vid pull requests. Release-workflow kör vid taggar `v*` och använder taggversionen vid byggning. Verifiera alltid det publicerade paketet innan det kallas en stabil release.
 
 ## Distributioner
 
-Projektet bygger kandidater för ChatGPT Chat, OpenAI Plugin, Claude Projects, Claude Skills och OpenCode. GPT Byggarens originalmotor v1.6.19 bygger projekt-ZIP plus de fem runtime-arkiven från samma canonical instruktion. **Att en ZIP byggs innebär inte att dess runtimefunktioner är verifierade.** Installations- och funktionskontroller ska göras separat för varje miljö.
+Projektet bygger kandidater för ChatGPT Chat, OpenAI Plugin, Claude Projects, Claude Skills, Claude Plugin och OpenCode. GPT Byggarens originalmotor v1.7.1 bygger projekt-ZIP plus de sex runtime-arkiven från samma canonical instruktion. **Att en ZIP byggs innebär inte att dess runtimefunktioner är verifierade.** Installations- och funktionskontroller ska göras separat för varje miljö.
 
 ## Praktiskt test, 11 oktober 2026
 

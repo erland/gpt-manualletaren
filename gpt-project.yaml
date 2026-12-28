@@ -3,7 +3,8 @@ project:
   id: manualletaren
   name: Manualletaren
   language: sv
-  description: Identifiera produkter och hitta rätt användarmanual med verifierbara källor.
+  description: Identifiera produkter och hitta rätt användarmanual med verifierbara
+    källor.
 development:
   plan: docs/PROJECT-PLAN.md
   status: project-status.yaml
@@ -50,16 +51,24 @@ skills:
   schema: schemas/skill-contract.schema.json
   mode: explicit
   definitions:
-    - id: product-identification
-      name: product-identification
-      description: Identifiera produktmodell, revision och region utan falsk precision.
-      references:
-        - docs/IDENTIFICATION.md
-    - id: manual-verification
-      name: manual-verification
-      description: Hitta källbelagda manualer och verifiera dokument och modellkoppling.
-      references:
-        - docs/MANUAL-SEARCH.md
+  - id: product-identification
+    name: product-identification
+    description: Identifiera produktmodell, revision och region utan falsk precision.
+    references:
+    - docs/IDENTIFICATION.md
+    - docs/MANUAL-SEARCH.md
+    - docs/RUNTIME-PARITY.md
+    assets: []
+    scripts: []
+  - id: manual-verification
+    name: manual-verification
+    description: Hitta källbelagda manualer och verifiera dokument och modellkoppling.
+    references:
+    - docs/IDENTIFICATION.md
+    - docs/MANUAL-SEARCH.md
+    - docs/RUNTIME-PARITY.md
+    assets: []
+    scripts: []
 capabilities:
   contract_version: 1
   schema: schemas/capability-contract.schema.json
@@ -102,21 +111,21 @@ runtime:
       runtime: runtime
     include:
       instructions:
-        - src/canonical/instructions.md
+      - src/canonical/instructions.md
       policies: []
       conversation_starters: []
       knowledge:
-        - docs/IDENTIFICATION.md
-        - docs/MANUAL-SEARCH.md
-        - docs/RUNTIME-PARITY.md
+      - docs/IDENTIFICATION.md
+      - docs/MANUAL-SEARCH.md
+      - docs/RUNTIME-PARITY.md
       schemas: []
       scripts: []
       templates: []
     exclude:
-      - .github/**
-      - .git/**
-      - build/**
-      - dist/**
+    - .github/**
+    - .git/**
+    - build/**
+    - dist/**
     deterministic_build: true
   plugin:
     templates:
@@ -162,49 +171,91 @@ runtime:
   custom_gpt:
     enabled: false
     role: peer_distribution
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 build_system:
   build_script: scripts/build_distributions.py
   validation_script: scripts/validate_distributions.py
   targets:
-    - project
-    - chat
-    - plugin
-    - claude_project
-    - claude_skills
-    - opencode
+  - project
+  - chat
+  - plugin
+  - claude_project
+  - claude_skills
+  - opencode
+  - claude_plugin
   runtime_targets:
     chat:
-      runtime_id: chatgpt_chat
-      runtime_key: chat_zip
       builder: chat
+      runtime_key: chat_zip
+      runtime_id: chatgpt_chat
       artifact_type: chat_zip
-      filename_pattern: manualletaren-chat-<version>.zip
+      filename_pattern: <project-id>-chat-<version>.zip
     plugin:
-      runtime_id: openai_plugin
-      runtime_key: plugin
       builder: plugin
+      runtime_key: plugin
+      runtime_id: openai_plugin
       artifact_type: plugin_zip
-      filename_pattern: manualletaren-plugin-<version>.zip
+      filename_pattern: <project-id>-plugin-<version>.zip
     claude_project:
-      runtime_id: claude_project
-      runtime_key: claude
       builder: claude
-      artifact_type: claude_project_zip
-      filename_pattern: manualletaren-claude-project-<version>.zip
-    claude_skills:
-      runtime_id: claude_skills
       runtime_key: claude
+      runtime_id: claude_project
+      artifact_type: claude_project_zip
+      filename_pattern: <project-id>-claude-project-<version>.zip
+    claude_skills:
       builder: claude_skills
+      runtime_key: claude
+      runtime_id: claude_skills
       artifact_type: claude_skills_zip
-      filename_pattern: manualletaren-claude-skills-<version>.zip
+      filename_pattern: <project-id>-claude-skills-<version>.zip
     opencode:
-      runtime_id: opencode
-      runtime_key: opencode
       builder: opencode
+      runtime_key: opencode
+      runtime_id: opencode
       artifact_type: opencode_zip
-      filename_pattern: manualletaren-opencode-<version>.zip
+      filename_pattern: <project-id>-opencode-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
   output_root: dist
   working_root: build
   deterministic_zip: true
   manifest: true
   checksums: sha256
+  runtime_target_contract: 2
+workspace_state:
+  contract_version: 1
+  workspace:
+    requirement: optional
+    persistence: ephemeral
+    portable: true
+    separate_from_assistant: true
+  state:
+    requirement: optional
+    persistence: ephemeral
+    authority: conversation
+    conversation_fallback: true
+  runtime_preferences:
+    chat: conversation_or_file
+    agent: runtime_managed
+  schema: schemas/workspace-state-contract.schema.json
+build:
+  build_claude_plugin_zip: true
+runtime_parity:
+  registered_runtimes:
+  - chatgpt_chat
+  - openai_plugin
+  - claude_project
+  - claude_skills
+  - opencode
+  - claude_plugin
+engine:
+  enabled: false

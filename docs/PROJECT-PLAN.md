@@ -30,3 +30,6 @@ Officiell IKEA KALLAX-produktlänk följdes till en faktisk 36-sidig monterings-
 
 ## Steg 7 – migrering och projekthygien (2026-10-12)
 Originalmotor, canonical lint, CI och distributionsvalidering är införda. Två strukturella resurspunkter för konversationsstartare och runtime-policy behålls enligt originalmotorns kontrakt, men dokumenterar nu tydligt att inga separata regler har definierats. Domänimplementationerna och deras tester behålls. Stabil release och runtimeparitet kräver installerade hosttester.
+
+## Steg 8 – migrering till GPT Byggaren 1.7.1 (2026-12-28)
+Projektversion 1.2.0 är en kandidat efter föregående release 1.1.2. Sex runtime-mål och projekt-ZIP, ingen separat projekt-Engine. Domänbeteende och två Skills bevaras. Nästa gate är GitHub CI följt av installerade hosttester (T1–T5). Se `docs/MIGRATION-GPT-BYGGAREN-1.7.1.md`.
